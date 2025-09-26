@@ -1,0 +1,4 @@
+<app-search-input (search)="query.set($event)"></app-search-input>
+<app-table [countries]="countryResource.value() || []" [isLoading]="countryResource.isLoading()"
+    [error]="countryResource.error()">
+</app-table>

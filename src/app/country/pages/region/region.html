@@ -1,0 +1,4 @@
+<app-search-input (search)="query.set($event)" placeholder="Buscar por región"></app-search-input>
+<app-table [countries]="countryResource.value() || []" [isLoading]="countryResource.isLoading()"
+    [error]="countryResource.error()">
+</app-table>

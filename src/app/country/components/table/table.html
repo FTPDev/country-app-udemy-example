@@ -1,0 +1,50 @@
+<section class="mt-5">
+    <table class="table table-zebra w-full">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Código</th>
+                <th>Bandera</th>
+                <th>Nombre</th>
+                <th>Capital</th>
+                <th>Población</th>
+                <th>Detalles</th>
+            </tr>
+        </thead>
+        <tbody>
+
+
+            @if (isLoading()) {
+            <tr>
+                <td colspan="6" class="text-center">Cargando...</td>
+            </tr>
+            } @else if (error()) {
+            <tr>
+                <td colspan="6" class="text-center text-red-500">Error al cargar los datos</td>
+            </tr>
+            } @else if (countries().length === 0) {
+            <tr>
+                <td colspan="6" class="text-center">No se encontraron países</td>
+            </tr>
+            }@else{
+            @for (country of countries(); track country.code) {
+            <tr>
+                <td>{{ $index + 1 }}</td>
+                <td>{{country.code}}</td>
+                <td><img [src]="country.image" [alt]="country.name + ' Flag'" class="w-10 h-auto"></td>
+                <td>{{ country.name }}</td>
+                <td>{{ country.capital }}</td>
+                <td>{{ country.population | number }}</td>
+                <td><a class="btn btn-square" [routerLink]="['/country/code', country.code | lowercase]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M5 21q-.825 0-1.412-.587T3 19v-4h2v4h14V5H5v4H3V5q0-.825.588-1.412T5 3h14q.825 0 1.413.588T21 5v14q0 .825-.587 1.413T19 21zm5.5-4l-1.4-1.45L11.65 13H3v-2h8.65L9.1 8.45L10.5 7l5 5z" />
+                        </svg>
+                    </a>
+                </td>
+            </tr>
+            }
+            }
+        </tbody>
+    </table>
+</section>

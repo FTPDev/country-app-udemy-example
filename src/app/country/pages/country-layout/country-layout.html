@@ -1,0 +1,10 @@
+<section class="hero bg-base-200 min-h-screen flex flex-col w-full ">
+    <ul class="menu menu-horizontal lg:menu-horizontal bg-base-200 rounded-box start w-full">
+        <button class="btn" routerLink="/country/capital" [routerLinkActive]="['btn-primary']">Por capital</button>
+        <button class="btn" routerLink="/country/name" [routerLinkActive]="['btn-primary']">Por nombre</button>
+        <button class="btn" routerLink="/country/region" [routerLinkActive]="['btn-primary']">Por región</button>
+    </ul>
+    <section class="container mx-auto px-4 py-8 w-full">
+        <router-outlet></router-outlet>
+    </section>
+</section>

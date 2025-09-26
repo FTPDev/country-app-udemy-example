@@ -1,0 +1,24 @@
+<div class="stats bg-base-100 border-base-300 border">
+  <div class="stat">
+    <div class="stat-title">Código</div>
+    <div class="stat-value">{{countryResource.value()?.code}}</div>
+    <div class="stat-desc">Identificador global</div>
+  </div>
+</div>
+<div class="stats bg-base-100 border-base-300 border">
+  <div class="stat">
+    <div class="stat-title">Población</div>
+    <div class="stat-value">{{countryResource.value()?.population}}</div>
+    <div class="stat-desc">Gente censada</div>
+  </div>
+</div>
+
+<figure class="diff aspect-16/9" tabindex="0">
+  <div class="diff-item-1" role="img" tabindex="0">
+    <img src={{countryResource.value()?.image}} style ="filter: blur(5px);" />
+  </div>
+  <div class="diff-item-2" role="img">
+    <img src={{countryResource.value()?.image}} />
+  </div>
+  <div class="diff-resizer"></div>
+</figure> 

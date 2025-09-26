@@ -1,0 +1,4 @@
+<section class="flex flex-row gap-4 w-full p-4">
+    <input type="text" class="input" placeholder="{{placeholder()}}" #txtSearch (keyup.enter)="search.emit(txtSearch.value)" />
+    <button class="btn btn-primary" (click)="search.emit(txtSearch.value)">Buscar</button>
+</section>
